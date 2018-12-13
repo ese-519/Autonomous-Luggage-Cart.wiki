@@ -24,10 +24,10 @@ The problem is how to design a robot which can both follow a person's movement a
 
 To accomplish all the project goals, the problems and challenges includes: building mechanical robot body, perform image processing using OpenCV, power on the motors and control motors to let the robot follow the person, coordinate ultrasonic sensors to detect obstacles and avoid obstacles. 
 
-##Overall System Architecture
+## Overall System Architecture
 The overall system architecture is that a Raspberry Pi was chosen to be the central control unit to process all the data and send signals to different body components. A Pi camera was connected to the Raspberry Pi to detect the target QRcode. It not only detects the information hidden in QRcode but also detects the length and width of the QRcode profile. Raspberry Pi receives the signal and information from its camera and give instructions to DC motors to control the wheels of the robot to decide whether to move forward, move backward, or stop. It also decides the speed of motor based on the distance calculated by Raspberry Pi. Four ultrasonic sensors were also connected to the Raspberry Pi to detect the obstacles. Two of the ultrasonic sensors were put at the front of the robot and the other two were placed at the two sides of the robot. Finally, a mechanical robot body was designed to be the body carrier to hold all the components on it. The final pictures of the overall system architecture were shown at the top.
 
-##Hardware Effort
+## Hardware Effort
 The mechanical body structure is the carrier of the system. It holds the Raspberry Pi, Pi Camera, breadboards, batteries, and ultrasonic sensors on the body. It was designed using SolidWorks and printed using 1/8 MDF at Penn's laser cutting lab. All of the components it carries are stabilized through glue, wire, or body connection.
 
 Ultrasonic sensors were connected to Raspberry Pi with one pin of Trigger and one pin of Echo. Both Trigger pin and Echo pin are connected to the Raspberry Pi's GPIO pins. Trigger pin is to send signals from ultrasonic sensor and Echo pin is to receive signals back to ultrasonic sensors to calculate distance between sensor and obstacle. The power supply of ultrasonic sensors is from Raspberry Pi 5V pin, and ground pin is also connected to Raspberry Pi's gnd pin.
@@ -36,7 +36,7 @@ Motors have 5 pins: Vcc, gnd, PWM, Direction, and FG. The required power is 12V,
 
 One thing that is critically important is that all the components of the system: Raspberry Pi, motors, ultrasonic sensors, breadboards, batteries should connect to a common ground.
 
-##Software Effort
+## Software Effort
 OpenCV is utilized to detect the QRcode. Because the design goal is to detect and follow only the target person, the QRcode on the person's clothes must be unique. Hence, the hidden information of the QRcode is decided to be the email address of a team member to ensure the message of QRcode is unique. The QRcode of the robot is like the key of the door; the target person must hold the key to unlock the robot. Hence, the biggest mistake of this project: following a wrong person could be avoided. 
 
 To move the robot, motors are used to drive wheels and batteries are used to power the motors. When the camera finds the target person with QRcode, it will start to follow the movement of the person because camera will send signals to Raspberry Pi to control the motors. Nevertheless, the robot should not always follow the person because when the person is too close to the robot, the robot should stop to avoid hitting the person. Hence, the distance between the person and robot should be calculated. This is also done using OpenCV. When Pi Camera detects the target pattern, the python program will calculate the length and width of the picture to figure out the distance. There are several threshold distance values: moving forward threshold distance, moving backward threshold distance, stop distance. When the distance between the person and robot is larger than the moving forward threshold value, the robot will move forward. When the robot is pretty close to the person, the robot will stop. When the person is stepping backward towards the robot, the robot will also move backward. 
