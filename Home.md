@@ -1,6 +1,6 @@
 ## Concept and Summary
 In this project, a robot that is able to follow a particular person and automatically avoid obstacles was designed. To accomplish this concept, a raspberry pi camera sensor is utilized to detect the target person and interact with the central unit, which is Raspberry Pi in this project. Raspberry Pi would control the robot to follow the target person's movement. To make this happen, image processing is needed to detect the target pattern and control system is designed to control the robot. Meanwhile, the robot should also avoid any potential obstacles that could block it and cause collision. To realize this idea, several ultrasonic sensors were connected to detect the obstacles and provide feedback to the Raspberry Pi. 
-
+![](file:///C:/Users/Lenovo/Documents/519_11.png)
 ## Baseline and Reach Goals
 Baseline goals included:
 
