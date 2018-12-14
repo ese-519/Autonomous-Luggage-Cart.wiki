@@ -1,6 +1,6 @@
 ## Concept and Summary
 In this project, a robot that is able to follow a particular person and automatically avoid obstacles was designed. To accomplish this concept, a raspberry pi camera sensor is utilized to detect the target person and interact with the central unit, which is Raspberry Pi in this project. Raspberry Pi would control the robot to follow the target person's movement. To make this happen, image processing is needed to detect the target pattern and control system is designed to control the robot. Meanwhile, the robot should also avoid any potential obstacles that could block it and cause collision. To realize this idea, several ultrasonic sensors were connected to detect the obstacles and provide feedback to the Raspberry Pi. 
-![](file:///C:/Users/Lenovo/Documents/519_11.png)
+
 ## Baseline and Reach Goals
 Baseline goals included:
 
@@ -49,6 +49,7 @@ To use ultrasonic sensors to avoid obstacles, distances between ultrasonic senso
 The completed project generally achieves all the goals that were set. It is capable of detecting the QRcode on the person to determine whether the target person is and then follow the target person. It is also capable of detecting blocking obstacles using ultrasonic sensors and Raspberry Pi will give instructions to motors to avoid obstacles. 
 
 Further improvement on this project could be made to work on how to make the robot move more smoothly. Currently, there is a tiny delay between the real movement and the movement picture captured by Pi Camera, which causes a delay to the entire system. Perhaps a better hardware can be used to implement the project to make the robot move more smoothly and reach better performance.
+![](file:///C:/Users/Lenovo/Documents/519_11.png)
 
 ## Why is this project awesome?
 This project is awesome because for a robot that performs autonomously, the communication between the person and the robot is the most important factor. And this research has a non-trivial involvement in the development of such robots. A robot that functions fully autonomously should not only complete the jobs that are desired of them but also somehow establish a connection between themselves and the person operating them. A lot of research has been done of these kinds of robot and a lot of work still needs to be done. In order for a robot to communicate and interact with the person, it should also be capable of following that particular person. Based on this point of view, this project is developed. Meanwhile, there should be a capacity in the robot to get information from the surroundings while pursuing the required object. So we fabricated a robot that not only tracks the target but also moves towards it while doing the tracking.
